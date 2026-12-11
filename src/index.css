@@ -1,0 +1,175 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    color-scheme: light;
+    font-family:
+      'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+      sans-serif;
+    line-height: 1.5;
+  }
+
+  body {
+    margin: 0;
+    background-color: #f1f5f9;
+    color: #0f172a;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* Skip link: hidden visually until keyboard focus */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0.75rem;
+  z-index: 50;
+  padding: 0.75rem 1.25rem;
+  background-color: #065f46;
+  color: #ffffff;
+  font-weight: 700;
+  border-radius: 0.5rem;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 0.75rem;
+  outline: 3px solid #facc15;
+  outline-offset: 2px;
+}
+
+/* Accessibility text scaling scoped to the calculator container */
+.emi-a11y-root[data-text-size='normal'] {
+  font-size: 1rem;
+}
+
+.emi-a11y-root[data-text-size='large'] {
+  font-size: 1.125rem;
+  --text-xs: 0.875rem;
+  --text-sm: 1rem;
+  --text-base: 1.125rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.4rem;
+  --text-2xl: 1.7rem;
+  --text-3xl: 2.1rem;
+  --text-4xl: 2.45rem;
+}
+
+.emi-a11y-root[data-text-size='xlarge'] {
+  font-size: 1.25rem;
+  --text-xs: 0.95rem;
+  --text-sm: 1.1rem;
+  --text-base: 1.25rem;
+  --text-lg: 1.4rem;
+  --text-xl: 1.6rem;
+  --text-2xl: 1.95rem;
+  --text-3xl: 2.35rem;
+  --text-4xl: 2.7rem;
+}
+
+/* Respect OS reduced-motion preference or explicit user toggle */
+@media (prefers-reduced-motion: reduce) {
+  .emi-a11y-root *,
+  .emi-a11y-root *::before,
+  .emi-a11y-root *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.emi-a11y-root[data-reduce-motion='true'] *,
+.emi-a11y-root[data-reduce-motion='true'] *::before,
+.emi-a11y-root[data-reduce-motion='true'] *::after {
+  transition-duration: 0.01ms !important;
+  animation-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* Enhanced focus indicators when toggled on */
+.emi-a11y-root[data-enhanced-focus='true'] :is(a, button, input, select, [tabindex]):focus-visible {
+  outline: 3px solid #f59e0b !important;
+  outline-offset: 3px !important;
+  box-shadow: 0 0 0 6px rgba(15, 23, 42, 0.9) !important;
+}
+
+/* WCAG AAA High Contrast Theme */
+.emi-a11y-root[data-high-contrast='true'] {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+  border-color: #ffffff !important;
+}
+
+.emi-a11y-root[data-high-contrast='true'] .hc-surface,
+.emi-a11y-root[data-high-contrast='true'] .hc-dark-panel {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+  border-color: #ffffff !important;
+}
+
+.emi-a11y-root[data-high-contrast='true'] .hc-surface-alt {
+  background-color: #0a0a0a !important;
+  color: #ffffff !important;
+  border-color: #ffffff !important;
+}
+
+.emi-a11y-root[data-high-contrast='true'] .hc-muted {
+  color: #f8fafc !important;
+}
+
+.emi-a11y-root[data-high-contrast='true'] .hc-input {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+  border-color: #ffffff !important;
+}
+
+.emi-a11y-root[data-high-contrast='true'] .hc-input[aria-invalid='true'] {
+  border-color: #ff6b6b !important;
+}
+
+.emi-a11y-root[data-high-contrast='true'] .hc-btn-primary {
+  background-color: #ffe600 !important;
+  color: #000000 !important;
+  border: 2px solid #ffe600 !important;
+}
+
+.emi-a11y-root[data-high-contrast='true'] .hc-btn-secondary {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+  border: 2px solid #ffffff !important;
+}
+
+.emi-a11y-root[data-high-contrast='true'] .hc-btn-active {
+  background-color: #ffe600 !important;
+  color: #000000 !important;
+  border-color: #ffe600 !important;
+}
+
+.emi-a11y-root[data-high-contrast='true'] .hc-error {
+  background-color: #2b0000 !important;
+  color: #ffd6d6 !important;
+  border-color: #ff6b6b !important;
+}
+
+.emi-a11y-root[data-high-contrast='true'] .hc-accent-text {
+  color: #ffe600 !important;
+}
+
+.emi-a11y-root[data-high-contrast='true'] .hc-bar-principal {
+  background-color: #38bdf8 !important;
+  stroke: #38bdf8 !important;
+}
+
+.emi-a11y-root[data-high-contrast='true'] .hc-bar-interest {
+  background-color: #ffe600 !important;
+  stroke: #ffe600 !important;
+}
+
+/* Custom accessible range slider styling */
+input[type='range'].emi-slider {
+  accent-color: #047857;
+  cursor: pointer;
+}
+
+.emi-a11y-root[data-high-contrast='true'] input[type='range'].emi-slider {
+  accent-color: #ffe600;
+}
